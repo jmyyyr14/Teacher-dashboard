@@ -1,0 +1,102 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    --color-canvas: #F2F4F8;
+    --color-brand: #56689E;
+    --color-brand-dark: #46578A;
+    --color-coral: #D45566;
+    --color-ink: #1E2433;
+    --color-muted: #5B6478;
+    --color-line: #E6EAF2;
+}
+
+@layer base {
+    html {
+        font-family: var(--font-sans);
+        color: var(--color-ink);
+        background-color: #FFFFFF;
+    }
+
+    a[href],
+    button:not(:disabled),
+    summary,
+    select:not(:disabled),
+    label[for],
+    input[type='checkbox']:not(:disabled),
+    input[type='radio']:not(:disabled) {
+        cursor: pointer;
+    }
+
+    button:disabled,
+    select:disabled,
+    input:disabled,
+    textarea:disabled {
+        cursor: not-allowed;
+    }
+
+    :focus-visible {
+        outline: 2px solid #56689E;
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+@media (min-width: 1024px) {
+    #mobileSidebarDrawer.sidebar-collapsed {
+        width: 5rem;
+        padding-left: 0.75rem;
+        padding-right: 0.75rem;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed [data-sidebar-text] {
+        display: none;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed [data-sidebar-brand-row] {
+        justify-content: center;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed nav a {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+        justify-content: center;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed [data-sidebar-account-card] {
+        background: transparent;
+        padding: 0;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed [data-sidebar-logout-form] {
+        margin-top: 0;
+    }
+
+    #mobileSidebarDrawer.sidebar-collapsed [data-sidebar-logout-form] button {
+        width: 2.75rem;
+        height: 2.75rem;
+        margin-left: auto;
+        margin-right: auto;
+        padding: 0;
+    }
+}
